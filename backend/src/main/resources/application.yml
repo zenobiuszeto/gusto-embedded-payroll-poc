@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/payrollpoc
+    username: payroll
+    password: payroll
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+server:
+  port: 8080
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

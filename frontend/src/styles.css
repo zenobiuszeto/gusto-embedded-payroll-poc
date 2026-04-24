@@ -1,193 +1,322 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Barlow:wght@600;700;800&display=swap');
 
+/* ── Amex Blue & White palette ─────────────────────────────── */
 :root {
-	--bg: #f6f5f0;
-	--ink: #17201d;
-	--soft-ink: #4f5b57;
-	--card: #ffffff;
-	--line: #d9ddd7;
-	--brand: #0f766e;
-	--brand-2: #155e75;
+  --amex-blue:       #006FCF;   /* primary Amex blue             */
+  --amex-blue-dark:  #00175A;   /* deep navy used in headers     */
+  --amex-blue-mid:   #0057a8;   /* mid-tone for hover states     */
+  --amex-blue-light: #e8f2fc;   /* tinted background wash        */
+  --amex-blue-xlt:   #f0f6fd;   /* near-white tinted background  */
+
+  --ink:      #00175A;
+  --soft-ink: #4a5a7a;
+  --card:     #ffffff;
+  --line:     #c8d9ee;
+  --bg:       #f0f5fb;
 }
 
 * { box-sizing: border-box; }
 
 body {
-	margin: 0;
-	font-family: 'Manrope', system-ui, sans-serif;
-	color: var(--ink);
-	background:
-		radial-gradient(1200px 600px at 85% -10%, rgba(13, 148, 136, 0.18), transparent 60%),
-		radial-gradient(1000px 500px at -10% 110%, rgba(20, 83, 45, 0.15), transparent 60%),
-		var(--bg);
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(1400px 500px at 80% -5%, rgba(0, 111, 207, 0.10), transparent 55%),
+    radial-gradient(900px 500px at -5% 110%,  rgba(0, 23, 90, 0.08),  transparent 55%),
+    var(--bg);
 }
 
+/* ── Shell layout ─────────────────────────────────────────── */
 .shell {
-	display: flex;
-	min-height: 100vh;
+  display: flex;
+  min-height: 100vh;
 }
 
+/* ── Sidebar ──────────────────────────────────────────────── */
 aside {
-	width: 265px;
-	background: linear-gradient(180deg, #0a2f2b, #163f38);
-	color: white;
-	padding: 30px 22px;
-	display: flex;
-	flex-direction: column;
-	gap: 10px;
+  width: 260px;
+  background: linear-gradient(180deg, var(--amex-blue-dark) 0%, #002880 100%);
+  color: white;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-right: 1px solid rgba(255,255,255,0.06);
 }
 
 aside h2 {
-	font-family: 'Space Grotesk', sans-serif;
-	letter-spacing: 0.03em;
-	margin-bottom: 18px;
+  font-family: 'Barlow', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: white;
+  margin: 0 0 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.14);
+}
+
+/* Blue Amex stripe accent above the brand name */
+aside h2::before {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 3px;
+  background: var(--amex-blue);
+  border-radius: 2px;
+  margin-bottom: 10px;
+}
+
+aside p {
+  margin: 16px 0 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.38);
+  padding: 0 12px;
 }
 
 aside a {
-	color: #c7e5dd;
-	text-decoration: none;
-	padding: 11px 12px;
-	border-radius: 10px;
+  color: rgba(255,255,255,0.78);
+  text-decoration: none;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.15s, color 0.15s;
 }
 
 aside a.active,
 aside a:hover {
-	background: rgba(255, 255, 255, 0.13);
-	color: white;
+  background: rgba(0, 111, 207, 0.45);
+  color: white;
 }
 
+aside a.active {
+  background: var(--amex-blue);
+  color: white;
+}
+
+/* ── Main content area ────────────────────────────────────── */
 main {
-	flex: 1;
-	padding: 34px;
+  flex: 1;
+  padding: 36px;
+  overflow-y: auto;
 }
 
 h1 {
-	margin-top: 0;
-	font-family: 'Space Grotesk', sans-serif;
+  margin: 0 0 24px;
+  font-family: 'Barlow', sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--amex-blue-dark);
+  letter-spacing: 0.01em;
 }
 
 h3 {
-	margin: 20px 0 10px;
-	color: #23302b;
+  margin: 24px 0 10px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--soft-ink);
 }
 
+/* ── Grid ─────────────────────────────────────────────────── */
 .grid {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-	gap: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 4px;
 }
 
-.card,
-.hero,
-table {
-	background: var(--card);
-	border: 1px solid var(--line);
-	border-radius: 18px;
-	box-shadow: 0 14px 34px rgba(21, 35, 31, 0.08);
-}
-
+/* ── Cards ────────────────────────────────────────────────── */
 .card,
 .hero {
-	padding: 20px;
-	margin-bottom: 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 22px 24px;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 20px rgba(0, 23, 90, 0.07);
+  position: relative;
+}
+
+/* Blue left-rule accent on every card */
+.card::before,
+.hero::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 16px; bottom: 16px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--amex-blue);
 }
 
 .card span {
-	color: var(--soft-ink);
-	font-size: 12px;
-	text-transform: uppercase;
-	letter-spacing: 0.08em;
+  color: var(--soft-ink);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
 }
 
 .card h2 {
-	font-size: 30px;
-	margin: 8px 0;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--amex-blue-dark);
+  margin: 8px 0 4px;
 }
 
+.hero {
+  background: linear-gradient(135deg, var(--amex-blue-xlt), #ffffff);
+}
+
+/* ── Buttons ──────────────────────────────────────────────── */
 button {
-	border: 0;
-	background: linear-gradient(135deg, var(--brand), var(--brand-2));
-	color: white;
-	padding: 11px 16px;
-	border-radius: 10px;
-	font-weight: 700;
-	cursor: pointer;
+  border: 0;
+  background: var(--amex-blue);
+  color: white;
+  padding: 11px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, box-shadow 0.15s;
+  letter-spacing: 0.02em;
+}
+
+button:hover:not(:disabled) {
+  background: var(--amex-blue-mid);
+  box-shadow: 0 4px 12px rgba(0, 111, 207, 0.35);
 }
 
 .button-secondary {
-	background: #e9f7f4;
-	color: #0f4a44;
+  background: var(--amex-blue-light);
+  color: var(--amex-blue-dark);
+}
+
+.button-secondary:hover:not(:disabled) {
+  background: #d0e6f8;
+  box-shadow: 0 4px 12px rgba(0, 111, 207, 0.15);
 }
 
 button:disabled {
-	opacity: 0.6;
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 .primary {
-	font-size: 16px;
-	padding: 14px 20px;
+  font-size: 15px;
+  padding: 13px 22px;
 }
 
+/* ── Form elements ────────────────────────────────────────── */
 .form {
-	display: flex;
-	gap: 12px;
-	align-items: flex-end;
-	flex-wrap: wrap;
+  display: flex;
+  gap: 14px;
+  align-items: flex-end;
+  flex-wrap: wrap;
 }
 
 .form label {
-	display: flex;
-	flex-direction: column;
-	gap: 6px;
-	font-size: 13px;
-	color: #31413b;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--soft-ink);
 }
 
 .form input {
-	padding: 11px;
-	border: 1px solid #c7d2cc;
-	border-radius: 10px;
-	min-width: 150px;
+  padding: 10px 12px;
+  border: 1.5px solid #b8cfe8;
+  border-radius: 8px;
+  min-width: 150px;
+  font-size: 14px;
+  color: var(--ink);
+  background: white;
+  transition: border-color 0.15s, box-shadow 0.15s;
 }
 
+.form input:focus {
+  outline: none;
+  border-color: var(--amex-blue);
+  box-shadow: 0 0 0 3px rgba(0, 111, 207, 0.14);
+}
+
+/* ── Tables ───────────────────────────────────────────────── */
 table {
-	width: 100%;
-	overflow: hidden;
-	border-collapse: collapse;
-	margin-bottom: 20px;
+  width: 100%;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  border-collapse: collapse;
+  box-shadow: 0 4px 20px rgba(0, 23, 90, 0.07);
+  margin-bottom: 22px;
 }
 
 th,
 td {
-	text-align: left;
-	padding: 13px 16px;
-	border-bottom: 1px solid #e6ece8;
+  text-align: left;
+  padding: 13px 18px;
+  border-bottom: 1px solid #deeaf6;
+  font-size: 14px;
 }
 
 th {
-	background: #f0f7f5;
-	color: #0f4f47;
+  background: var(--amex-blue-dark);
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
 }
 
+tr:last-child td {
+  border-bottom: none;
+}
+
+tr:hover td {
+  background: var(--amex-blue-xlt);
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
 @media (max-width: 900px) {
-	.shell {
-		flex-direction: column;
-	}
+  .shell {
+    flex-direction: column;
+  }
 
-	aside {
-		width: 100%;
-		flex-direction: row;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 8px;
-	}
+  aside {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 16px 18px;
+  }
 
-	aside h2 {
-		width: 100%;
-		margin: 0 0 8px;
-	}
+  aside h2 {
+    width: 100%;
+    margin: 0 0 6px;
+    padding-bottom: 10px;
+    font-size: 17px;
+  }
 
-	main {
-		padding: 18px;
-	}
+  aside h2::before {
+    display: none;
+  }
+
+  main {
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 22px;
+  }
 }

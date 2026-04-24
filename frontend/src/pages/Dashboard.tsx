@@ -13,12 +13,23 @@ export default function Dashboard() {
   const withdraw = useMutation({ mutationFn: () => api.withdraw(bankAction.amount, bankAction.description), onSuccess: () => qc.invalidateQueries() });
 
   return <div>
-    <h1>Business Banking + Embedded Payroll</h1>
+    <h1>Business Checking &amp; Embedded Payroll</h1>
+
+    {/* Amex-style account card strip */}
+    <div style={{ background: 'linear-gradient(135deg, #00175A 0%, #006FCF 100%)', borderRadius: 16, padding: '28px 32px', marginBottom: 24, color: 'white', position: 'relative', overflow: 'hidden', boxShadow: '0 8px 32px rgba(0,23,90,0.28)' }}>
+      <div style={{ position: 'absolute', top: 0, right: 0, width: 260, height: 260, borderRadius: '50%', background: 'rgba(255,255,255,0.05)', transform: 'translate(80px,-80px)' }} />
+      <div style={{ position: 'absolute', bottom: 0, right: 60, width: 180, height: 180, borderRadius: '50%', background: 'rgba(255,255,255,0.04)', transform: 'translateY(60px)' }} />
+      <p style={{ margin: '0 0 6px', fontSize: 11, fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', opacity: 0.7 }}>American Express · Business Checking</p>
+      <h2 style={{ margin: '0 0 4px', fontSize: 32, fontWeight: 800, letterSpacing: '0.01em' }}>{account.data?.businessName ?? 'Loading...'}</h2>
+      <p style={{ margin: '0 0 20px', fontSize: 13, opacity: 0.65 }}>{account.data?.accountId ?? '—'} · {account.data?.status}</p>
+      <div style={{ display: 'flex', gap: 32 }}>
+        <div><p style={{ margin: 0, fontSize: 11, opacity: 0.65, textTransform: 'uppercase', letterSpacing: '0.1em' }}>Available</p><p style={{ margin: 0, fontSize: 26, fontWeight: 700 }}>${Number(account.data?.availableBalance ?? 0).toLocaleString()}</p></div>
+        <div><p style={{ margin: 0, fontSize: 11, opacity: 0.65, textTransform: 'uppercase', letterSpacing: '0.1em' }}>Current</p><p style={{ margin: 0, fontSize: 26, fontWeight: 700 }}>${Number(account.data?.currentBalance ?? 0).toLocaleString()}</p></div>
+      </div>
+    </div>
+
     <section className="grid">
-      <div className="card"><span>Business</span><h2>{account.data?.businessName ?? 'Loading...'}</h2><p>Status: {account.data?.status}</p></div>
-      <div className="card"><span>Available Balance</span><h2>${Number(account.data?.availableBalance ?? 0).toLocaleString()}</h2><p>Account: {account.data?.accountId}</p></div>
-      <div className="card"><span>Current Balance</span><h2>${Number(account.data?.currentBalance ?? 0).toLocaleString()}</h2><p>Cash position after payroll debits and banking actions.</p></div>
-      <div className="card"><span>Embedded Payroll</span><h2>{company.data ? company.data.onboardingStatus : 'Not Enabled'}</h2><p>{company.data?.approvalStatus ?? 'Enable payroll to start onboarding.'}</p><button onClick={() => enable.mutate()} disabled={enable.isPending || !!company.data}>{company.data ? 'Enabled' : enable.isPending ? 'Enabling...' : 'Enable Embedded Payroll'}</button></div>
+      <div className="card"><span>Payroll Status</span><h2 style={{ fontSize: 18 }}>{company.data ? company.data.onboardingStatus : 'Not Enabled'}</h2><p style={{ fontSize: 13, marginBottom: 14 }}>{company.data?.approvalStatus ?? 'Enable payroll to get started.'}</p><button onClick={() => enable.mutate()} disabled={enable.isPending || !!company.data}>{company.data ? 'Enabled' : enable.isPending ? 'Enabling...' : 'Enable Embedded Payroll'}</button></div>
     </section>
 
     <div className="card form">
